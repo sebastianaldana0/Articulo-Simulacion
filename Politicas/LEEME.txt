@@ -1,0 +1,57 @@
+MODELOS DE LAS POLÍTICAS
+2-dic-2026
+
+QUÉ SON
+Copias de Modelo huevo.mdl (el modelo definitivo de 2_Modelo) con cuatro cambios que permiten
+correr las políticas desde enero de 2027, como en la sección 4.4 del artículo:
+
+1. Política activa = STEP(1, Semana de inicio de las políticas), con Semana de inicio de las
+   políticas = 418 (primera semana de 2027). La cuota (Presión para tomar medidas) y el fondo
+   (Compras del fondo de estabilización) se multiplican por Política activa; antes actuaban
+   desde 2019 si se encendía el interruptor.
+2. P1: Fracción de la línea de suministro considerada = 0,34 + Interruptor de información
+   completa*(1 - 0,34)*Política activa.
+3. P4: Vida productiva normal = 60 + Interruptor de vida extendida*(71 - 60)*Política activa.
+4. Semana de inicio del choque = 418 (antes era 400).
+
+Con todos los interruptores en 0, la corrida es idéntica a la de Modelo huevo.mdl.
+Todos los archivos son iguales salvo el valor de uno o dos interruptores.
+
+ARCHIVOS
+Archivo                                          Cambia                                Contexto
+Modelo huevo politicas - sin politica.mdl        (ninguno)                             entradas base
+Modelo huevo P1 - informacion completa.mdl       Interruptor de información completa=1 entradas base
+Modelo huevo P2 - cuota de encasetamiento.mdl    Interruptor de la cuota=1             entradas base
+Modelo huevo P3 - fondo de estabilizacion.mdl    Interruptor del fondo=1               entradas base
+Modelo huevo P4 - vida productiva extendida.mdl  Interruptor de vida extendida=1       entradas base
+Modelo huevo P2 - cuota con entradas altas.mdl   Interruptor de la cuota=1             Escenario de entradas=3
+Modelo huevo P3 - fondo con entradas altas.mdl   Interruptor del fondo=1               Escenario de entradas=3
+
+La cuota y el fondo no se activan con las entradas base (la caja nunca baja del umbral y el
+precio en granja cubre el costo), así que con entradas base dan la misma corrida que sin
+política. Por eso van también las versiones con entradas altas, donde sí actúan.
+
+CÓMO CAMBIAR EL CONTEXTO
+Los contextos del artículo se arman cambiando una constante en cualquiera de los archivos:
+Contexto                    Constante                                   Valor
+Entradas base               Escenario de entradas                       1
+C1 Materias primas +15 %    Choque del precio de las materias primas    0.15
+C2 Devaluación de 10 %      Choque de la TRM                            0.1
+C3 Brote sanitario          Interruptor del brote                       1
+Entradas altas              Escenario de entradas                       3
+
+VALORES PARA COMPROBAR (indicadores de 2027 a 2030, semanas 418 a 626; Tabla 24 del artículo)
+Corrida                         CV precio real   Precio real medio   Productores que salen
+Sin política (base)             2,57 %           260,7               0
+P1 (base)                       1,73 %           260,6               0
+P2 o P3 (base)                  2,57 %           260,7               0
+P4 (base)                       6,02 %           258,2               13
+Sin política (entradas altas)   10,12 %          338,7               868
+P2 (entradas altas)             9,66 %           338,2               835   (cuota activa 123 semanas)
+P3 (entradas altas)             9,90 %           338,7               851   (el fondo compra 138 millones de huevos)
+El precio real es Precio de mercado/Índice de precios, en pesos de enero de 2019. Estos valores
+salen de PySD con TIME STEP = 1; en Vensim deben dar lo mismo.
+
+Ojo: los indicadores que trae el modelo (Productores que salieron, Semanas con margen
+negativo, etc.) acumulan desde 2019 y usan el precio nominal; el artículo los calcula solo
+para 2027-2030 con el precio real, con el script corrida.py.
