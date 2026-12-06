@@ -9,3 +9,6 @@
 matplotlib-*/
 .pipcache/
 __pycache__/
+
+# Archivos que se sacaron del repositorio al organizarlo (2-dic-2026)
+_sobrantes/

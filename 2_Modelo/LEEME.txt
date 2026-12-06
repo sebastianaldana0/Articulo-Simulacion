@@ -18,8 +18,9 @@ calibración del 23-nov-2026 y preparado para los escenarios de entradas.
   tres corridas son iguales y los escenarios arrancan desde el estado que simula el modelo en
   esa fecha (1,26 millones de pollitas por semana frente a 0,87 del dato). Se probó arrancar
   con el encasetamiento real hasta septiembre de 2026 y se descartó: en octubre la regla de
-  decisión saltaba a 1,67 millones por semana. Esas corridas están en
-  Archivo/corridas_anteriores/escenarios_con_2026_real.
+  decisión saltaba a 1,67 millones por semana. Esas corridas estaban en
+  Archivo/corridas_anteriores/, que se quitó del repositorio el 2-dic-2026 (queda en el
+  historial de git).
 - Unidades: «huevos» pasó a «huevo» en las unidades para que Vensim no las tome como dos
   unidades distintas.
 

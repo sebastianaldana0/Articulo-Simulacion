@@ -1,31 +1,74 @@
-CARPETA DEL ARTÍCULO: CICLO DEL HUEVO EN COLOMBIA
-Organizada el 23-nov-2026. No se borró ningún archivo: lo que ya no se usa está en Archivo/.
+CICLO DE OFERTA Y PRECIO DEL HUEVO EN COLOMBIA
+Repositorio del artículo "Ciclo de oferta y precio del huevo en Colombia: un modelo de dinámica
+de sistemas para evaluar políticas de estabilización" (Portilla, Muñoz, Velasco, Aguirre y
+Rubiano; Simulación, Universidad del Valle, 2026). Formato MDPI Systems.
 
-1_Datos/               Base final- Borrador.xlsx (base de datos del modelo), Borrador.xlsx,
-                       Tablas_Vensim_semanales.txt y Tablas_Vensim_desde_base.txt.
-                       Fuentes/: archivos originales descargados (Fenavi, DANE, SIPSA, ICA,
-                       Banco Mundial, Banco de la República).
-2_Modelo/              Modelo huevo.mdl, el modelo definitivo, con sus corridas de Vensim
-                       (Base, Entradas bajas, Entradas altas). Ver LEEME.txt.
-                       Parametros_modelo_fuentes.md: parámetros con su fuente.
-3_Calibracion/         Modelo actual v2.mdl (el modelo antes de calibrar, versión 2) y
-                       Calibracion_PySD/ (scripts y registro de la calibración).
-4_Pronostico_2030/     Pronóstico de las entradas hasta 2030 (scripts de R y salidas).
-5_Analisis_datos_R/    Untitled.R y figuras_articulo.R (análisis descriptivo), con sus salidas
-                       en resultados/ y figuras_articulo/.
-6_Articulo/            articulo.tex, referencias.bib, export.bib, la plantilla .bst, figuras/
-                       del artículo y borradores/ (Avicola borrador.docx y análisis descriptivo).
-7_Resultados/          Resultados_modelo_huevo.docx, figuras/, series semanales de las corridas
-                       y verificacion_vensim/.
-Archivo/               Versiones anteriores: modelos (modelos_anteriores/), corridas viejas,
-                       submodelo de costos, calibración del modelo de los compañeros
-                       (Calibracion_Modelo_final/) y escenarios de la versión 1.
+Organizado el 2-dic-2026: solo queda lo que el artículo usa o cita. Las versiones anteriores
+(carpeta Archivo/, borradores, la versión en LaTeX y figuras viejas) siguen en el historial de
+git, en los commits anteriores a esta organización.
 
-RUTAS
-- Los scripts de R se corren desde la raíz: abrir Articulo-Simulacion.Rproj. Ya leen
-  1_Datos/... y escriben en su propia carpeta.
-- Calibracion_PySD busca el modelo en la carpeta de arriba (3_Calibracion/Modelo actual v2.mdl).
-  Si el entorno .venv de VS Code deja de funcionar después del cambio de carpeta, se vuelve a
-  seleccionar el intérprete (.venv\Scripts\python.exe) o se instala de nuevo con
-  python -m pip install -r requirements.txt.
-- articulo.tex sigue compilando: figuras/ y referencias.bib están a su lado.
+CARPETAS, EN EL ORDEN DEL ARTÍCULO
+
+1_Datos/               Sección 3.4 y Tabla 6.
+                       Base final- Borrador.xlsx: base de datos del modelo (hojas mensual,
+                       semanal y anual), de enero de 2017 a septiembre de 2026.
+                       Tablas_Vensim_desde_base.txt: tablas de entrada de Vensim calculadas
+                       desde la base.
+                       Fuentes/: archivos originales de Fenavi, DANE (SIPSA, IPC, población),
+                       ICA, Banco Mundial y Banco de la República.
+
+2_Modelo/              Secciones 3.6 a 3.8, Tabla 11 y Anexo B.
+                       Modelo huevo.mdl: el modelo definitivo (Vensim PLE 10.5.2).
+                       Base.vdfx, Entradas bajas.vdfx y Entradas altas.vdfx: las tres corridas
+                       de las Figuras 11, 13 y 14.
+                       Parametros_modelo_fuentes.md: cada parámetro con su fuente.
+                       revision_unidades.txt: revisión de unidades (sección 3.7).
+                       LEEME.txt: cómo repetir las corridas.
+
+3_Calibracion/         Sección 3.9, Tabla 14 y Figura 12.
+                       Modelo actual v2.mdl: el modelo antes de calibrar.
+                       Calibracion_PySD/: scripts de Python (pasos 01 a 07), registro de cada
+                       corrida (registro_calibracion.csv) y resultados de la calibración.
+                       Ver su LEEME.txt.
+
+4_Pronostico_2030/     Sección 3.8, Tabla 13 y Figura 11: pronóstico de las entradas exógenas
+                       hasta 2030 (scripts de R 00 a 07 y salidas/). Ver su LEEME.txt.
+
+5_Analisis_datos_R/    Secciones 3.2 a 3.4.
+                       analisis_descriptivo.R: correlaciones cruzadas, regresiones y tablas
+                       de resultados (resultados/).
+                       figuras_articulo.R: cifras de las Tablas 3, 6, 7 y 8 y la primera versión de las
+                       figuras del análisis descriptivo.
+
+6_Articulo/            Articulo_huevo_final.pdf: el artículo.
+                       referencias.bib: referencias en BibTeX.
+                       figuras/: las 16 figuras del artículo (fig01 a fig16).
+                       scripts_figuras/: scripts de R de las figuras hechas con datos:
+                         figuras_simples.R    Figuras 1, 3, 4, 5 y 6
+                         figuras_vensim.R     Figuras 11, 13, 14 y 16 (corridas de Vensim)
+                         figura12.R           Figura 12 (calibración, datos en f12.csv)
+                         figura15.R           Figura 15 (pruebas de estructura, f15.csv)
+                         tema_articulo.R      letra, colores y tamaños comunes
+                         calculos.R           cálculos que usan las Figuras 1 y 3 a 6
+                       Las Figuras 2, 7, 8, 9 y 10 son diagramas; sus imágenes se sacaron del
+                       PDF del artículo.
+
+7_Resultados/          Secciones 4.1 a 4.4.
+                       datos_vensim_figuras/: series exportadas de Vensim (Table Time Down)
+                       que leen los scripts de las figuras.
+                       Series_corridas_modelo_huevo.xlsx: series semanales de las corridas.
+
+Politicas/             Secciones 3.10, 4.4 y 4.5, Tablas 24 y 25 y Figura 16.
+                       Copias de Modelo huevo.mdl que activan las cuatro políticas desde la
+                       semana 418 (enero de 2027). corridas_figura16/: las 11 corridas de la
+                       Figura 16. Ver su LEEME.txt.
+
+CÓMO CORRER LOS SCRIPTS
+
+- R: abrir Articulo-Simulacion.Rproj, que deja como directorio de trabajo la raíz del
+  repositorio. Todos los scripts leen y escriben con rutas desde ahí. Las figuras se guardan
+  en 6_Articulo/figuras y salen iguales a las del artículo (600 dpi, letra Palatino; en
+  Windows se usa Palatino Linotype).
+- Python (calibración): ver 3_Calibracion/Calibracion_PySD/LEEME.txt. Usa PySD 3.14.3.
+- Vensim: abrir los .mdl con Vensim PLE 10.5.2 o más reciente. Los .vdfx son las corridas
+  guardadas.

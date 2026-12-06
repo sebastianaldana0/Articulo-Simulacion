@@ -1,5 +1,9 @@
 CALIBRACIÓN DEL MODELO DEL HUEVO CON PYSD
 Versión 1 del 21-nov-2026; versión 2 del 23-nov-2026 (sección 0).
+En resultados/ quedan las salidas de la versión 2, la que usa el artículo, y
+resultados/version_1/, de donde el paso 5 toma su segundo punto de partida. Las
+salidas de la versión 1 se quitaron del repositorio el 2-dic-2026; están en el
+historial de git y en registro_calibracion.csv.
 
 Ubicación desde el 23-nov-2026: esta carpeta va en 3_Calibracion/, al lado de
 Modelo actual v2.mdl (el modelo antes de calibrar). El modelo definitivo, con
